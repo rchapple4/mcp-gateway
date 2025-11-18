@@ -557,7 +557,7 @@ resource kubernetesDeployment 'Microsoft.Resources/deploymentScripts@2023-08-01'
       sed -i "s|\${IDENTIFIER}|$IDENTIFIER|g" cloud-deployment-template.yml
       sed -i "s|\${REGION}|$REGION|g" cloud-deployment-template.yml
 
-      az aks command invoke -g $ResourceGroupName -n mg-aks-"$ResourceGroupName" --command "kubectl apply -f cloud-deployment-template.yml" --file cloud-deployment-template.yml
+      az aks command invoke -g $ResourceGroupName -n "$AKS_NAME" --command "kubectl apply -f cloud-deployment-template.yml" --file cloud-deployment-template.yml
     '''
     supportingScriptUris: [
       'https://raw.githubusercontent.com/microsoft/mcp-gateway/refs/heads/main/deployment/k8s/cloud-deployment-template.yml'
@@ -594,6 +594,10 @@ resource kubernetesDeployment 'Microsoft.Resources/deploymentScripts@2023-08-01'
       {
         name: 'TENANT_ID'
         value: tenant().tenantId
+      }
+      {
+        name: 'AKS_NAME'
+        value: aksName
       }
     ]
   }
